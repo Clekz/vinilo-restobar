@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ReservationStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
+enum MenuCategory {
+  TRAGOS_DE_AUTOR
+  CERVEZAS
+  TABLAS
+  COMIDA
+}
+
+model Event {
+  id           String        @id @default(cuid())
+  title        String
+  schedule     String
+  description  String
+  category     String
+  isFeatured   Boolean       @default(false)
+  active       Boolean       @default(true)
+  sortOrder    Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  reservations Reservation[]
+
+  @@index([active, isFeatured, sortOrder])
+}
+
+model MenuItem {
+  id          String       @id @default(cuid())
+  name        String
+  description String
+  price       Int
+  category    MenuCategory
+  available   Boolean      @default(true)
+  imageUrl    String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([category, available])
+}
+
+model Reservation {
+  id           String            @id @default(cuid())
+  customerName String
+  phone        String
+  date         DateTime
+  guests       Int
+  notes        String?
+  status       ReservationStatus @default(PENDING)
+  eventId      String?
+  event        Event?            @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@index([date, status])
+  @@index([status, createdAt])
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

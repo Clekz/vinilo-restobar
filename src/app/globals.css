@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-charcoal: #0f0f10;
+  --bg-elevated: #161517;
+  --color-gold: #f2c15a;
+  --color-burgundy: #3b0d18;
+  --color-burgundy-border: #631a2b;
+  --color-magenta: #e11d63;
+  --color-cream: #ddd2b4;
+}
+
+@layer base {
+  html {
+    background-color: #0f0f10;
+    color: #ffffff;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0f0f10;
+    color: #ffffff;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(242, 193, 90, 0.28);
+    color: #ffffff;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #f2c15a;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .editorial-card {
+    @apply rounded-xl border border-burgundy-border bg-burgundy transition-colors duration-200 hover:border-gold/50 hover:bg-burgundy-hover;
+  }
+
+  .section-heading {
+    @apply font-serif text-xl font-bold uppercase tracking-[0.06em] text-gold sm:text-2xl;
+  }
+
+  .btn-gold {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-gold px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-charcoal transition-all duration-200 hover:bg-gold-hover active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-magenta-outline {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-magenta bg-burgundy-deep/80 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-white shadow-magenta-glow transition-all duration-200 hover:bg-magenta/20 active:scale-[0.99];
+  }
+
+  .input-dark {
+    @apply min-h-[44px] w-full rounded-lg border border-white/15 bg-charcoal px-3.5 py-2.5 text-sm text-white placeholder:text-cream-muted/60 transition-colors focus:border-gold focus:outline-none;
+  }
+}
